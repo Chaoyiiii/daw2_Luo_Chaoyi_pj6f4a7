@@ -1,17 +1,25 @@
 <?php
+// allOrders.php 
+
+declare(strict_types=1);
+
+// Path to primary orders file
 $primaryFile = __DIR__ . "/../../onlineOrders/onlineOrders.db";
 
-function resolve_readable_orders_file(string $primaryFile): string
-{
-  if (is_readable($primaryFile)) return $primaryFile;
-  $tempBase = rtrim(sys_get_temp_dir(), DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR . 'ecommerce_onlineOrders';
-  $tempFile = $tempBase . DIRECTORY_SEPARATOR . 'onlineOrders.db';
-  if (is_readable($tempFile)) return $tempFile;
-  return $primaryFile;
+/**
+ * Return a readable orders file path
+ * Fallback to temp folder if primary file not readable
+ */
+function resolve_readable_orders_file(string $primaryFile): string {
+    if (is_readable($primaryFile)) return $primaryFile;
+    $tempFile = sys_get_temp_dir() . '/ecommerce_onlineOrders/onlineOrders.db';
+    return is_readable($tempFile) ? $tempFile : $primaryFile;
 }
 
+// Get the file to read
 $file = resolve_readable_orders_file($primaryFile);
-?><!doctype html>
+?>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -29,25 +37,21 @@ $file = resolve_readable_orders_file($primaryFile);
   </header>
   <main class="container">
 <?php
-if (!file_exists($file)){
-  echo "<p class=\"muted\">No orders yet.</p>";
-} else {
-  $contents = file_get_contents($file);
-  $orders = [];
-  if ($contents !== false && strlen($contents) > 0) {
-    $un = @unserialize($contents);
-    if ($un !== false && is_array($un)) $orders = $un;
-  }
-  if (empty($orders)) {
+// Load and display orders
+if (!file_exists($file) || filesize($file) === 0) {
     echo "<p class=\"muted\">No orders yet.</p>";
-  } else {
-    foreach ($orders as $o) {
-      $id = htmlspecialchars($o['id'] ?? '');
-      $name = htmlspecialchars($o['name'] ?? '');
-      $total = number_format($o['totalIVA'] ?? 0, 2);
-      echo "<p>ID: {$id} | Name: {$name} | Total: {$total} €</p>";
+} else {
+    $orders = @unserialize(file_get_contents($file));
+    if (!is_array($orders) || empty($orders)) {
+        echo "<p class=\"muted\">No orders yet.</p>";
+    } else {
+        foreach ($orders as $order) {
+            $id = htmlspecialchars($order['id'] ?? '');
+            $name = htmlspecialchars($order['name'] ?? '');
+            $total = number_format($order['totalIVA'] ?? 0, 2);
+            echo "<p>ID: {$id} | Name: {$name} | Total: {$total} €</p>";
+        }
     }
-  }
 }
 ?>
     <div class="actions">
@@ -56,7 +60,3 @@ if (!file_exists($file)){
   </main>
 </body>
 </html>
-
-<?php
-// EOF
-?>

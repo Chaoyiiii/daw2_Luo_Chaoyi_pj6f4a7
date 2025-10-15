@@ -8,18 +8,42 @@
 </head>
 <body>
   <header class="site-header">
-    <a href="index.html" class="site-logo"><img src="logo.png" alt="logo"></a>
+    <a href="index.html" class="site-logo">
+      <img src="logo.png" alt="OptiVision Logo">
+    </a>
     <div class="site-brand">
       <p class="brand-title">About OptiVision</p>
-      <p class="brand-sub">A small orders app</p>
+      <p class="brand-sub">A simple orders management app</p>
     </div>
   </header>
+
   <main class="container">
     <h2>About OptiVision</h2>
-    <p>This app allows company sales reps to create orders, view all orders and view a specific order.</p>
+    <p>
+      <strong>OptiVision</strong> is a lightweight web application designed to help 
+      company sales representatives manage customer orders easily and efficiently. 
+      It was developed as part of the PJ6 Back-End project using PHP, HTML, CSS, and JavaScript.
+    </p>
+
+    <h3>What you can do with this app:</h3>
+    <ul>
+      <li>Create new customer orders</li>
+      <li>View all existing orders</li>
+      <li>Search and display a specific order</li>
+      <li>Save and load order data from a secure file</li>
+    </ul>
+
+    <h3>Technical Information</h3>
+    <p>
+      The application runs on a <strong>PHP + Apache</strong> server with secure 
+      <strong>HTTPS</strong> connections. All orders are stored in a local binary file named 
+      <code>onlineOrders.db</code>. The interface has been built with clean HTML, CSS, 
+      and basic JavaScript to ensure simplicity and functionality.
+    </p>
+
     <div class="actions">
-      <button class="btn secondary" onclick="location.href='index.html'">Back to Home</button>
-      <button class="btn" onclick="location.href='menu.html'">Go to Menu</button>
+      <button class="btn secondary" onclick="location.href='index.html'">⬅ Back to Home</button>
+      <button class="btn" onclick="location.href='menu.html'">Go to Menu ➡</button>
     </div>
   </main>
 </body>

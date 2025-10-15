@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OptiVision - Home</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" class="site-logo"><img src="logo.png" alt="logo"></a>
+    <div class="site-brand">
+      <p class="brand-title">OptiVision</p>
+      <p class="brand-sub">Online store for optics</p>
+    </div>
+  </header>
+  <main class="container">
+    <p>Online store for optics</p>
+    <!-- main photo gallery -->
+    <div class="photo-gallery" aria-label="Optics photos">
+      <button class="gallery-btn prev" id="prevMain" aria-label="Previous photo">◀</button>
+      <img id="mainImage" src="optic1.jpg" alt="Optics photo">
+      <button class="gallery-btn next" id="nextMain" aria-label="Next photo">▶</button>
+    </div>
+
+    <div class="actions">
+      <button class="btn" onclick="location.href='description.html'">About App</button>
+      <button class="btn" onclick="location.href='menu.html'">Menu</button>
+    </div>
+  </main>
+  
+  <script>
+  // Image list - put your images in app/cli/images/ with these names or edit the list
+  const images = [
+    'optic1.jpg',
+    'optic2.jpg',
+    'optic3.jpg',
+    'optic4.jpg',
+    'optic5.jpg'
+  ];
+
+  let current = 0;
+  const mainImg = document.getElementById('mainImage');
+  const prevMain = document.getElementById('prevMain');
+  const nextMain = document.getElementById('nextMain');
+
+  function showMain(i){
+    current = (i + images.length) % images.length;
+    mainImg.src = images[current];
+  }
+
+  prevMain.addEventListener('click', ()=> showMain(current-1));
+  nextMain.addEventListener('click', ()=> showMain(current+1));
+
+  // optional: keyboard navigation
+  document.addEventListener('keydown', (e)=>{
+    if(e.key === 'ArrowLeft') showMain(current-1);
+    if(e.key === 'ArrowRight') showMain(current+1);
+  });
+  </script>
+</body>
+</html>

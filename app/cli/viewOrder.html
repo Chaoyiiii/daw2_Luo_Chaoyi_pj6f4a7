@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>View Order</title></head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="site-logo"><img src="logo.png" alt="logo"></a>
+    <div class="site-brand">
+      <p class="brand-title">View One Order</p>
+      <p class="brand-sub">Lookup orders by ID</p>
+    </div>
+  </header>
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="styles.css">
+  <main class="container">
+    <h2>View One Order</h2>
+    <form id="form">
+      <label>Order ID: <input name="id" required></label>
+      <div class="actions">
+        <button class="btn" type="submit">Search</button>
+        <button class="btn secondary" type="button" onclick="location.href='menu.html'">Back to Menu</button>
+      </div>
+    </form>
+    <pre id="result" class="result"></pre>
+  </main>
+
+  <script>
+  // Attach handler after DOM is ready to avoid null element errors
+  document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('form');
+    const result = document.getElementById('result');
+    if (!form) return;
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      result.textContent = 'Searching...';
+      const id = form.id.value;
+      try {
+        const res = await fetch(`../srv/viewOrder.php?id=${encodeURIComponent(id)}`);
+        const text = await res.text();
+        result.textContent = text;
+      } catch (err) {
+        result.textContent = 'Error fetching order: ' + err.message;
+      }
+    });
+  });
+  </script>
+
+</body>
+</html>

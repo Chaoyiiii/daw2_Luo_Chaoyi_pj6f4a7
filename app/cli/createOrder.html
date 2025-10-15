@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create Order</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" class="site-logo"><img src="logo.png" alt="logo"></a>
+    <div class="site-brand">
+      <p class="brand-title">Create Order</p>
+      <p class="brand-sub">Create a new customer order</p>
+    </div>
+  </header>
+  <main class="container">
+    <h1>Create Order</h1>
+    <form id="orderForm">
+      <label>Order ID: <input name="id" required></label>
+      <label>Full name: <input name="name" required></label>
+      <label>Address: <input name="address"></label>
+      <label>Email: <input type="email" name="email"></label>
+      <label>Phone: <input name="phone"></label>
+
+      <h2>Products</h2>
+      <label><input type="checkbox" name="product1" value="50"> Sunglasses (€50)</label>
+      <input type="number" name="qty1" min="0" value="0">
+
+      <label><input type="checkbox" name="product2" value="25"> Contact Lenses (€25)</label>
+      <input type="number" name="qty2" min="0" value="0">
+
+      <label><input type="checkbox" name="product3" value="120"> Prescription Glasses (€120)</label>
+      <input type="number" name="qty3" min="0" value="0">
+
+      <label><input type="checkbox" name="product4" value="10"> Cleaning Solution (€10)</label>
+      <input type="number" name="qty4" min="0" value="0">
+
+      <div class="actions">
+        <button class="btn" type="submit">Send</button>
+        <button class="btn secondary" type="button" onclick="location.href='menu.html'">Back to Menu</button>
+        <button class="btn" type="button" onclick="location.href='index.html'">Back to Home</button>
+      </div>
+    </form>
+
+    <p id="result" class="result"></p>
+  </main>
+
+<script>
+document.getElementById('orderForm').addEventListener('submit', async function(e){
+  e.preventDefault();
+  const fd = new FormData(this);
+  const res = await fetch("../srv/createOrder.php",{method:"POST",body:fd});
+  const text = await res.text();
+  document.getElementById('result').innerText = text;
+});
+</script>
+</body>
+</html>
